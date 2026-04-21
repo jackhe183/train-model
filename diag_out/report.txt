@@ -1,0 +1,338 @@
+=================================================================
+📷 Radxa IMX415 摄像头深度诊断  2026-04-19 12:38:09
+=================================================================
+
+━━━ [1/7] 系统与驱动信息 ━━━
+
+▸ /dev/video* 节点：
+crw-rw----+ 1 root video 81, 0 Apr 19 06:26 /dev/video0
+crw-rw----+ 1 root video 81, 1 Apr 19 06:26 /dev/video1
+crw-rw----+ 1 root video 81, 2 Apr 19 06:26 /dev/video4
+crw-rw----+ 1 root video 81, 3 Apr 19 06:26 /dev/video5
+
+▸ IMX415 驱动加载状态（dmesg）：
+dmesg: read kernel buffer failed: Operation not permitted
+
+▸ OpenCV 版本与 GStreamer 后端：
+4.5.1 /usr/lib/python3/dist-packages/cv2.cpython-39-aarch64-linux-gnu.so
+GStreamer: True
+
+▸ GStreamer v4l2src 插件状态：
+Factory Details:
+  Rank                     primary (256)
+  Long-name                Video (video4linux2) Source
+  Klass                    Source/Video
+  Description              Reads frames from a Video4Linux2 device
+  Author                   Edgard Lima <edgard.lima@gmail.com>, Stefan Kost <ensonic@users.sf.net>
+
+▸ ISP 库是否存在：
+-rw-r--r-- 1 1003 1005 11K Mar  9 07:27 /usr/lib/aarch64-linux-gnu/libAWIspApi.so
+/bin/sh: 1: ldconfig: not found
+
+━━━ [2/7] v4l2 设备详情（stride / 格式 / 控制项）━━━
+
+▸ 支持格式与分辨率（video1）：
+ioctl: VIDIOC_ENUM_FMT
+	Type: Video Capture Multiplanar
+
+	[0]: 'RGBP' (16-bit RGB 5-6-5)
+		Size: Continuous 192x128 - 3840x2160
+	[1]: 'RGB3' (24-bit RGB 8-8-8)
+		Size: Continuous 192x128 - 3840x2160
+	[2]: 'BGR3' (24-bit BGR 8-8-8)
+		Size: Continuous 192x128 - 3840x2160
+	[3]: 'RGBO' (16-bit A/XRGB 1-5-5-5)
+		Size: Continuous 192x128 - 3840x2160
+	[4]: 'R444' (16-bit A/XRGB 4-4-4-4)
+		Size: Continuous 192x128 - 3840x2160
+	[5]: 'RGB4' (32-bit A/XRGB 8-8-8-8)
+		Size: Continuous 192x128 - 3840x2160
+	[6]: '422P' (Planar YUV 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[7]: 'NV16' (Y/CbCr 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[8]: 'NM16' (Y/CbCr 4:2:2 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[9]: 'NV61' (Y/CrCb 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[10]: 'NM61' (Y/CrCb 4:2:2 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[11]: 'YU12' (Planar YUV 4:2:0)
+		Size: Continuous 192x128 - 3840x2160
+	[12]: 'YM12' (Planar YUV 4:2:0 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[13]: 'YV12' (Planar YVU 4:2:0)
+		Size: Continuous 192x128 - 3840x2160
+	[14]: 'YM21' (Planar YVU 4:2:0 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[15]: 'NV12' (Y/CbCr 4:2:0)
+		Size: Continuous 192x128 - 3840x2160
+	[16]: 'NM12' (Y/CbCr 4:2:0 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[17]: 'NV21' (Y/CrCb 4:2:0)
+		Size: Continuous 192x128 - 3840x2160
+	[18]: 'NM21' (Y/CrCb 4:2:0 (N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[19]: 'TM12' (Y/CbCr 4:2:0 (64x32 MB, N-C))
+		Size: Continuous 192x128 - 3840x2160
+	[20]: 'GREY' (8-bit Greyscale)
+		Size: Continuous 192x128 - 3840x2160
+	[21]: 'FC21' (YUV 4:2:0 non-contig. 2p, FBC)
+		Size: Continuous 192x128 - 3840x2160
+	[22]: 'LC21' (YUV 4:2:0 non-contig. 2p, LBC_2)
+		Size: Continuous 192x128 - 3840x2160
+	[23]: 'LC22' (YUV 4:2:0 non-contig. 2p, LBC_2)
+		Size: Continuous 192x128 - 3840x2160
+	[24]: 'LC23' (YUV 4:2:0 non-contig. 2p, LBC_1)
+		Size: Continuous 192x128 - 3840x2160
+	[25]: 'LC24' (YUV 4:2:0 non-contig. 2p, LBC_1)
+		Size: Continuous 192x128 - 3840x2160
+	[26]: 'BA81' (8-bit Bayer BGBG/GRGR)
+		Size: Continuous 192x128 - 3840x2160
+	[27]: 'GBRG' (8-bit Bayer GBGB/RGRG)
+		Size: Continuous 192x128 - 3840x2160
+	[28]: 'GRBG' (8-bit Bayer GRGR/BGBG)
+		Size: Continuous 192x128 - 3840x2160
+	[29]: 'RGGB' (8-bit Bayer RGRG/GBGB)
+		Size: Continuous 192x128 - 3840x2160
+	[30]: 'BG10' (10-bit Bayer BGBG/GRGR)
+		Size: Continuous 192x128 - 3840x2160
+	[31]: 'GB10' (10-bit Bayer GBGB/RGRG)
+		Size: Continuous 192x128 - 3840x2160
+	[32]: 'BA10' (10-bit Bayer GRGR/BGBG)
+		Size: Continuous 192x128 - 3840x2160
+	[33]: 'RG10' (10-bit Bayer RGRG/GBGB)
+		Size: Continuous 192x128 - 3840x2160
+	[34]: 'BG12' (12-bit Bayer BGBG/GRGR)
+		Size: Continuous 192x128 - 3840x2160
+	[35]: 'GB12' (12-bit Bayer GBGB/RGRG)
+		Size: Continuous 192x128 - 3840x2160
+	[36]: 'BA12' (12-bit Bayer GRGR/BGBG)
+		Size: Continuous 192x128 - 3840x2160
+	[37]: 'RG12' (12-bit Bayer RGRG/GBGB)
+		Size: Continuous 192x128 - 3840x2160
+	[38]: 'BG14' (14-bit Bayer BGBG/GRGR)
+		Size: Continuous 192x128 - 3840x2160
+	[39]: 'GR14' (14-bit Bayer GRGR/BGBG)
+		Size: Continuous 192x128 - 3840x2160
+	[40]: 'GB14' (14-bit Bayer GBGB/RGRG)
+		Size: Continuous 192x128 - 3840x2160
+	[41]: 'RG14' (14-bit Bayer RGRG/GBGB)
+		Size: Continuous 192x128 - 3840x2160
+	[42]: 'BYR2' (16-bit Bayer BGBG/GRGR)
+		Size: Continuous 192x128 - 3840x2160
+	[43]: 'GR16' (16-bit Bayer GRGR/BGBG)
+		Size: Continuous 192x128 - 3840x2160
+	[44]: 'GB16' (16-bit Bayer GBGB/RGRG)
+		Size: Continuous 192x128 - 3840x2160
+	[45]: 'RG16' (16-bit Bayer RGRG/GBGB)
+		Size: Continuous 192x128 - 3840x2160
+	[46]: 'YUYV' (YUYV 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[47]: 'UYVY' (UYVY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[48]: 'VYUY' (VYUY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[49]: 'YVYU' (YVYU 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[50]: 'YUYV' (YUYV 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[51]: 'UYVY' (UYVY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[52]: 'VYUY' (VYUY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[53]: 'YVYU' (YVYU 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[54]: 'UYVY' (UYVY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[55]: 'VYUY' (VYUY 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[56]: 'YVYU' (YVYU 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+	[57]: 'YUYV' (YUYV 4:2:2)
+		Size: Continuous 192x128 - 3840x2160
+
+▸ 当前格式详情（含实际 stride/bytesperline）：
+Format Video Capture Multiplanar:
+	Width/Height      : 1920/1080
+	Pixel Format      : 'NM12' (Y/CbCr 4:2:0 (N-C))
+	Field             : None
+	Number of planes  : 2
+	Flags             : 
+	Colorspace        : Rec. 709
+	Transfer Function : Default
+	YCbCr/HSV Encoding: Default
+	Quantization      : Default
+	Plane 0           :
+	   Bytes per Line : 1920
+	   Size Image     : 2088960
+	Plane 1           :
+	   Bytes per Line : 960
+	   Size Image     : 1044480
+
+▸ 曝光 / 增益 / 亮度控制项：
+User Controls
+
+                     brightness 0x00980900 (int)    : min=-128 max=512 step=1 default=0 value=0 flags=slider
+                       contrast 0x00980901 (int)    : min=-128 max=512 step=1 default=0 value=0 flags=slider
+                     saturation 0x00980902 (int)    : min=-256 max=512 step=1 default=0 value=0 flags=slider
+                            hue 0x00980903 (int)    : min=-180 max=180 step=1 default=0 value=0 flags=slider
+        white_balance_automatic 0x0098090c (bool)   : default=1 value=1
+                       exposure 0x00980911 (int)    : min=1 max=1048576 step=1 default=1 value=43040 flags=volatile
+                 gain_automatic 0x00980912 (bool)   : default=1 value=1
+                           gain 0x00980913 (int)    : min=16 max=96000 step=1 default=16 value=0 flags=volatile
+                horizontal_flip 0x00980914 (bool)   : default=0 value=0 flags=volatile
+                  vertical_flip 0x00980915 (bool)   : default=0 value=0 flags=volatile
+           power_line_frequency 0x00980918 (menu)   : min=0 max=3 default=3 value=3
+                  hue_automatic 0x00980919 (bool)   : default=1 value=1
+      white_balance_temperature 0x0098091a (int)    : min=2800 max=10000 step=1 default=6500 value=6500
+                      sharpness 0x0098091b (int)    : min=0 max=1000 step=1 default=0 value=0 flags=slider
+                     chroma_agc 0x0098091d (bool)   : default=1 value=1
+                  color_effects 0x0098091f (menu)   : min=0 max=15 default=0 value=0
+           brightness_automatic 0x00980920 (bool)   : default=1 value=1
+               band_stop_filter 0x00980921 (int)    : min=0 max=1 step=1 default=1 value=1
+                  illuminator_1 0x00980925 (bool)   : default=0 value=0
+                  illuminator_2 0x00980926 (bool)   : default=0 value=0
+              autofocus_initial 0x00981952 (button) : flags=write-only, execute-on-write
+              autofocus_release 0x00981953 (button) : flags=write-only, execute-on-write
+                gsensor_rotaion 0x00981954 (int)    : min=-180 max=180 step=90 default=0 value=0
+                   take_picture 0x00981956 (int)    : min=0 max=16 step=1 default=0 value=0
+        horizontal_visual_angle 0x00981957 (int)    : min=0 max=360 step=1 default=60 value=60 flags=read-only, volatile
+          vertical_visual_angle 0x00981958 (int)    : min=0 max=360 step=1 default=60 value=60 flags=read-only, volatile
+                   focus_length 0x00981959 (int)    : min=0 max=1000 step=1 default=280 value=280 flags=volatile
+                    sensor_type 0x0098195e (menu)   : min=0 max=1 default=0 value=1 flags=volatile
+            autoexposure_win_x1 0x0098195f (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+            autoexposure_win_y1 0x00981960 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+            autoexposure_win_x2 0x00981961 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+            autoexposure_win_y2 0x00981962 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+               autofocus_win_x1 0x00981963 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+               autofocus_win_y1 0x00981964 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+               autofocus_win_x2 0x00981965 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+               autofocus_win_y2 0x00981966 (int)    : min=32 max=3264 step=16 default=256 value=256 flags=volatile
+                 vin_flash_ctrl 0x00981967 (menu)   : min=0 max=2 default=0 value=0
+
+Camera Controls
+
+                  auto_exposure 0x009a0901 (menu)   : min=0 max=3 default=0 value=0
+         exposure_time_absolute 0x009a0902 (int)    : min=1 max=30000000 step=1 default=1 value=39986 flags=volatile
+     exposure_dynamic_framerate 0x009a0903 (bool)   : default=0 value=0
+                 focus_absolute 0x009a090a (int)    : min=0 max=127 step=1 default=0 value=0
+                 focus_relative 0x009a090b (int)    : min=-127 max=127 step=1 default=0 value=0 flags=write-only, execute-on-write
+     focus_automatic_continuous 0x009a090c (bool)   : default=1 value=1
+             auto_exposure_bias 0x009a0913 (intmenu): min=0 max=8 default=4 value=4
+      white_balance_auto_preset 0x009a0914 (menu)   : min=0 max=9 default=1 value=1
+             wide_dynamic_range 0x009a0915 (bool)   : default=0 value=0
+            image_stabilization 0x009a0916 (bool)   : default=0 value=0
+                iso_sensitivity 0x009a0917 (intmenu): min=0 max=6 default=2 value=2
+           iso_sensitivity_auto 0x009a0918 (menu)   : min=0 max=1 default=1 value=1
+         exposure_metering_mode 0x009a0919 (menu)   : min=0 max=3 default=0 value=0
+                     scene_mode 0x009a091a (menu)   : min=0 max=13 default=0 value=0
+                        3a_lock 0x009a091b (bitmask): max=0x00000007 default=0x00000000 value=0x00000000 flags=volatile
+               auto_focus_start 0x009a091c (button) : flags=write-only, execute-on-write
+                auto_focus_stop 0x009a091d (button) : flags=write-only, execute-on-write
+              auto_focus_status 0x009a091e (bitmask): max=0x00000007 default=0x00000000 value=0x00000000 flags=read-only, volatile
+               auto_focus_range 0x009a091f (menu)   : min=0 max=3 default=0 value=0
+
+Flash Controls
+
+                       led_mode 0x009c0901 (menu)   : min=0 max=4 default=0 value=0
+
+▸ 当前曝光与增益值：
+  exposure: exposure: 43040
+  gain: gain: 0
+  brightness: brightness: 0
+  auto_exposure: auto_exposure: 0
+  exposure_auto: unknown control 'exposure_auto'
+  analogue_gain: unknown control 'analogue_gain'
+  digital_gain: unknown control 'digital_gain'
+
+━━━ [3/7] GStreamer caps/stride 深度分析 ━━━
+▸ 抓取 NV12 caps（含 stride）...
+/GstPipeline:pipeline0/GstV4l2Src:v4l2src0.GstPad:src: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:src: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstFakeSink:fakesink0.GstPad:sink: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:sink: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+
+━━━ [4/7] 各种 Pipeline 测试（修复颜色/倒立/暗） ━━━
+
+管道名                              亮度      B      G      R  颜色状态
+------------------------------------------------------------------------------------------
+  A_base_1080p                  115.6  158.8   79.2  108.8  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  B_videoscale_fix              115.5  159.6   77.3  109.6  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  C_resize_to_640               115.3  157.0   74.6  114.3  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  D_via_BGRx                    115.4  159.4   77.6  109.3  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  E_via_I420                    115.8  159.7   77.4  110.4  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  F_raw_BGR_no_capsfilter        82.2  111.7   49.6   85.3  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  G_warmup_60frames             109.6  157.7   68.9  102.2  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+  H_gst_rotate_180              112.4  156.7   73.8  106.7  ⚠️ 严重紫色偏色（B+R高，G低）→ stride对齐问题 | ✅ 亮度正常
+
+━━━ [5/7] 手动曝光测试 ━━━
+  exposure=2000    亮度=112.8  BGR=(158,74,106)
+  exposure=10000   亮度=113.6  BGR=(158,75,108)
+  exposure=30000   亮度=109.0  BGR=(147,63,117)
+  ↩️  已恢复自动曝光
+
+━━━ [6/7] Stride 对齐自动推断 ━━━
+
+NV12 格式说明：
+  - 每行 Y 数据理论上 = width = 1920 字节
+  - 全志 ISP 可能对齐到 2048（下一个 2^n）或 2048 字节边界
+  - 若 stride=2048，则每行多出 128 字节 padding
+  - videoconvert 按 stride=1920 解析时，UV 平面全部偏移 → 紫色
+
+stride 对齐常见值（针对 1920）：
+  - 1920（标准，无padding）
+  - 1952（32字节对齐）
+  - 1984（64字节对齐）  
+  - 2048（128字节对齐，全志常见）
+
+▸ GStreamer -v 中的 stride 信息：
+/GstPipeline:pipeline0/GstV4l2Src:v4l2src0.GstPad:src: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:src: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = event   ******* (identity0:sink) E (type: caps (12814), GstEventCaps, caps=(GstCaps)"video/x-raw\,\ format\=\(string\)NV12\,\ width\=\(int\)1920\,\ height\=\(int\)1080\,\ framerate\=\(fraction\)30/1\,\ pixel-aspect-ratio\=\(fraction\)1/1\,\ colorimetry\=\(string\)bt709";) 0xaaaacdea09e0
+/GstPipeline:pipeline0/GstIdentity:identity0.GstPad:src: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstFakeSink:fakesink0.GstPad:sink: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstIdentity:identity0.GstPad:sink: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstCapsFilter:capsfilter0.GstPad:sink: caps = video/x-raw, format=(string)NV12, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = event   ******* (identity0:sink) E (type: segment (17934), GstEventSegment, segment=(GstSegment)"segment, flags=(GstSegmentFlags)GST_SEGMENT_FLAG_NONE, rate=(double)1, applied-rate=(double)1, format=(GstFormat)time, base=(guint64)0, offset=(guint64)0, start=(guint64)0, stop=(guint64)18446744073709551615, time=(guint64)0, position=(guint64)0, duration=(guint64)18446744073709551615;";) 0xaaaacdea0ac0
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = chain   ******* (identity0:sink) (3110400 bytes, dts: none, pts: 0:00:00.242692394, duration: 0:00:00.033333333, offset: 0, offset_end:  1, flags: 00000040 discont , meta: none) 0xaaaacdeb4a20
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = chain   ******* (identity0:sink) (3110400 bytes, dts: none, pts: 0:00:00.276022727, duration: 0:00:00.033333333, offset: 4, offset_end:  5, flags: 00000000 , meta: none) 0xaaaacdeb4b40
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = chain   ******* (identity0:sink) (3110400 bytes, dts: none, pts: 0:00:00.309306227, duration: 0:00:00.033333333, offset: 5, offset_end:  6, flags: 00000000 , meta: none) 0xaaaacdeb4a20
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = chain   ******* (identity0:sink) (3110400 bytes, dts: none, pts: 0:00:00.342613477, duration: 0:00:00.033333333, offset: 6, offset_end:  7, flags: 00000000 , meta: none) 0xaaaacdeb4b40
+/GstPipeline:pipeline0/GstIdentity:identity0: last-message = chain   ******* (identity0:sink) (3110400 bytes, dts: none, pts: 0:00:00.375951769, duration: 0:00:00.033333333, offset: 7, offset_end:  8, flags: 00000000 , meta: none) 0xaaaacdeb4a20
+
+━━━ [7/7] 综合诊断结论 ━━━
+
+🏆 BGR 最均衡的管道：F_raw_BGR_no_capsfilter（不均衡度=97.8）
+
+⚠️ videoscale 未能完全修复，可能需要明确指定 stride
+
+─────────────────────────────────────────────
+修复建议（按问题逐一）：
+
+【紫色偏色】
+  原因：ISP 输出的 NV12 buffer stride ≠ 1920，videoconvert 解析错位
+  修复：在 pipeline 中 NV12 capsfilter 后面加 videoscale
+    改：... NV12,width=1920,height=1080 ! videoscale ! videoconvert ...
+  若仍不对：在 collect_emotions_headless.py 里读出 frame 后用：
+    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)  （如果颜色通道顺序错）
+    或者切换到 BGRx 中间格式
+
+【图像倒立】
+  原因：摄像头物理安装倒置，且代码里旋转行被注释
+  修复：恢复 collect_emotions_headless.py 第89行的注释：
+    frame = cv2.rotate(frame, cv2.ROTATE_180)  ← 把注释符去掉
+  或在 pipeline 末尾加 videoflip method=rotate-180
+
+【画面过暗】
+  原因1：ISP AE 预热不足（5帧不够，需要30~60帧）
+  修复：把 for _ in range(5) 改为 for _ in range(40)
+  原因2：stride 错误导致 Y 亮度数据被误读
+  修复：先解决 stride 问题，颜色对了亮度大概率也会好转
+─────────────────────────────────────────────
+
+
+📁 所有诊断图片已保存到 ./diag_out/
+   共 46 个文件
+   请将整个目录 scp 到 PC 检查：
+   scp -r radxa@<板子IP>:/home/radxa/Desktop/train-model/diag_out ./
